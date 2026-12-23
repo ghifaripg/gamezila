@@ -5,11 +5,21 @@ import { maps } from "../data/maps";
 import { questions, tasks } from "../data/questions";
 export const cleared = (done: string[], id: string) =>
   tasks(id).length > 0 && tasks(id).every((q) => done.includes(q.id));
+export function migrateLegacy(done: string[]) {
+  const result = [...done];
+  for (const m of maps) {
+    const base = tasks(m.id).slice(0, 2);
+    if (base.every((q) => done.includes(q.id))) result.push("legacy:" + m.id);
+  }
+  return result;
+}
+export const earned = (done: string[], id: string) =>
+  cleared(done, id) || done.includes("legacy:" + id);
 export const available = (done: string[], index: number) =>
-  maps.slice(0, index).every((m) => cleared(done, m.id));
+  maps.slice(0, index).every((m) => earned(done, m.id));
 export function progress(done: string[]) {
   const stars = questions.filter((q) => done.includes(q.id)).length;
-  const crystals = maps.filter((m) => cleared(done, m.id));
+  const crystals = maps.filter((m) => earned(done, m.id));
   return { stars, crystals, won: crystals.length === maps.length };
 }
 export function award(done: string[], id: string) {
@@ -45,8 +55,11 @@ export const initial = {
 export const useGame = create<typeof initial>()(
   persist(() => initial, {
     name: "nazila-game",
-    version: 1,
-    migrate: (s) => ({ ...initial, ...(s as typeof initial) }),
+    version: 2,
+    migrate: (s, version) => {
+      const old = { ...initial, ...(s as typeof initial) };
+      return version < 2 ? { ...old, done: migrateLegacy(old.done) } : old;
+    },
   }),
 );
 export const save = useGame.setState;

@@ -33,6 +33,9 @@ export function Gem({ color }: { color: string }) {
 }
 const colors: Record<string, string> = {
   merah: "#f33948",
+  ungu: "#9c52cc",
+  hijau: "#40b573",
+  jingga: "#ff8925",
   biru: "#389dff",
   kuning: "#ffce21",
   bunga: "#ff78af",
@@ -86,6 +89,13 @@ export function Avatar() {
 export function Art({ id }: { id: string }) {
   const animal = ["kelinci", "ayam", "sapi", "kucing"].includes(id);
   const shapes: Record<string, React.ReactNode> = {
+    hati: (
+      <path
+        d="M50 92 10 52C-17 16 30 -7 50 23C70 -7 117 16 90 52Z"
+        fill="#ed5884"
+      />
+    ),
+    oval: <ellipse cx="50" cy="50" rx="32" ry="46" fill="#60c6ad" />,
     lingkaran: <circle cx="50" cy="50" r="42" fill="#49b6ef" />,
     segitiga: <path d="M50 8 96 89H4Z" fill="#ffb92d" />,
     persegi: (

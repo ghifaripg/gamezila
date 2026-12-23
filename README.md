@@ -1,6 +1,6 @@
 # Nazila's Magical Adventure
 
-Game belajar bahasa Indonesia untuk usia 3–4 tahun. Aplikasi statis React, TypeScript strict, Vite, Tailwind CSS, Motion, Zustand, React Router, Howler dan Vite PWA. Tidak ada akun, iklan, pelacak, izin perangkat atau layanan berbayar.
+Lima dunia, masing-masing 12 tantangan. Total 60 bintang dan 5 kristal. Game belajar bahasa Indonesia untuk usia 3–4 tahun. Aplikasi statis React, TypeScript strict, Vite, Tailwind CSS, Motion, Zustand, React Router, Howler dan Vite PWA. Tidak ada akun, iklan, pelacak, izin perangkat atau layanan berbayar.
 
 ## Menjalankan di VS Code pada Windows
 
@@ -68,5 +68,5 @@ Playwright menjalankan atau memakai ulang preview 127.0.0.1 port 4173. Gunakan h
 - [Aset dan audio sementara](docs/ASSET_GUIDE.md)
 - [Deployment dan pemasangan di iPhone](docs/DEPLOYMENT.md)
 
-Anak perlu pendamping untuk membaca jika suara Indonesia lokal tidak tersedia. Pelafalan Hijaiyah sengaja menunggu rekaman yang telah diperiksa. Nama, preferensi dan progres ada di penyimpanan situs perangkat. Tidak ada pencadangan ke server.
+Anak perlu pendamping untuk membaca jika suara Indonesia lokal tidak tersedia. Rekaman 12 huruf Hijaiyah dan tiga suara hewan tersedia offline. Sebagian narasi Lili menggunakan rekaman sintetis. Alfabet memakai suara lokal perangkat dengan input huruf kecil. Nama, preferensi dan progres ada di penyimpanan situs perangkat. Tidak ada pencadangan ke server.
 

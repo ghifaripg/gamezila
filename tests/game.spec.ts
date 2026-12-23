@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { maps } from "../src/data/maps";
 import { label, tasks } from "../src/data/questions";
 test("full adventure", async ({ page, context, browserName }) => {
+  test.setTimeout(300000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
@@ -57,7 +58,7 @@ test("full adventure", async ({ page, context, browserName }) => {
     page.getByRole("heading", { name: "Mana bunga merah?" }),
   ).toBeVisible();
   await tap("merah");
-  await expect(button("Koleksi 10 bintang")).toBeVisible();
+  await expect(button("Koleksi 60 bintang")).toBeVisible();
   await tap("Peta");
   await tap("Beranda");
   await expect(page.getByText("Siap offline")).toBeVisible();
@@ -66,7 +67,7 @@ test("full adventure", async ({ page, context, browserName }) => {
     await page.reload();
   }
   await tap("Lanjut Bermain");
-  await expect(button("Koleksi 10 bintang")).toBeVisible();
+  await expect(button("Koleksi 60 bintang")).toBeVisible();
   await tap("Pengaturan");
   await tap("Ruang Orang Tua");
   await page.getByPlaceholder("Jawaban").fill("13");

@@ -17,9 +17,8 @@ Fredoka Variable dan Noto Naskh Arabic 700 dibundel lokal dari paket Fontsource.
 ## Audio
 
 - assets/audio/music.wav adalah melodi sintetis orisinal berdurasi 16 detik. tap, yes, star dan gem dalam format WAV dipakai sebagai efek. Jalankan `node scripts/animals.mjs` untuk membuat ulang semua WAV. Perintah ini menimpa WAV dengan nama yang sama.
-- kucing.wav, sapi.wav dan ayam.wav adalah tiruan sintetis sementara. Ganti dengan rekaman berlisensi saat tersedia.
-- Belum ada paket rekaman narasi Indonesia. Speech Synthesis hanya memakai suara lokal berbahasa Indonesia bila ditemukan. Jika tidak tersedia, gunakan teks, contoh visual dan bantuan orang dewasa. Suara perangkat tidak ikut masuk cache.
-- Untuk rekaman instruksi, simpan misalnya assets/audio/red.mp3 lalu isi audio pada soal red dengan /assets/audio/red.mp3. Dialog dan kosakata dapat dipetakan lewat recordings di src/services/audio.ts. Kunci adalah teks yang tampil, termasuk karakter Arab tunggal untuk tombol belajar.
-- Siapkan alif.mp3, ba.mp3, ta.mp3, tsa.mp3 serta berkas pertanyaan alif-question.mp3 dan ba-question.mp3. Minta pengajar Hijaiyah memeriksa bentuk, makhraj dan kecocokan tiap berkas sebelum mengaktifkan. Pelafalan otomatis untuk materi ini dinonaktifkan. Jangan memetakan rekaman yang belum tersedia.
+- Efek asli hewan menggunakan kucing.mp3, sapi.mp3 dan ayam.mp3. WAV sintetis lama tidak dipakai. Lihat [atribusi dan lisensi](../public/assets/audio/CREDITS.txt).
+- Rekaman Lili ada di assets/audio/lili. Teks dipetakan dalam src/data/recordings.ts. Untuk dialog tambahan, pasangkan teks dengan berkas MP3 lokal atau isi audio pada data soal. Suara lokal Indonesia dipakai jika rekaman tidak ada. Huruf Latin dikirim sebagai huruf kecil tanpa awalan deskriptif.
+- Rekaman Hijaiyah dalam assets/audio/hijaiyah dihubungkan ke karakter dan pertanyaan melalui daftar hijaiyah di src/data/extra.ts. Dua belas rekaman sudah didengarkan untuk mengecek kecocokan dengan hurufnya. Belum ada validasi guru. Untuk menambah huruf, periksa pelafalan dan izin penggunaan terlebih dahulu.
 - Setelah mengganti aset, buat ulang build dan periksa cache dalam sesi baru. Pertahankan berkas individual di bawah 2 MiB atau tinjau batas Workbox.
 

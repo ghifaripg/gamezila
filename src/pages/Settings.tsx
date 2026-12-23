@@ -93,12 +93,9 @@ export function Settings({
             <div>
               {maps.map((m) => (
                 <p key={m.id}>
-                  {tasks(m.id)
-                    .map(
-                      (q) =>
-                        q.topic + " " + (s.done.includes(q.id) ? "✓" : "…"),
-                    )
-                    .join(" · ")}
+                  {m.name} ·{" "}
+                  {tasks(m.id).filter((q) => s.done.includes(q.id)).length}/
+                  {tasks(m.id).length}
                 </p>
               ))}
             </div>

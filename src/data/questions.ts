@@ -1,3 +1,4 @@
+import { more, hijaiyah } from "./extra";
 export type ChoiceKind =
   "picture" | "animal" | "count" | "letter" | "arabic" | "match" | "pattern";
 type Base = {
@@ -19,15 +20,9 @@ export type Question = Base &
       }
     | { kind: "puzzle"; image: string }
   );
-export const names: Record<string, string> = {
-  ا: "Alif",
-  ب: "Ba",
-  ت: "Ta",
-  ث: "Tsa",
-  ج: "Jim",
-  ح: "Ha",
-  خ: "Kha",
-};
+export const names: Record<string, string> = Object.fromEntries(
+  hijaiyah.map(([ch, name]) => [ch, name]),
+);
 export const questions: Question[] = [
   {
     id: "red",
@@ -133,6 +128,7 @@ export const questions: Question[] = [
     answer: "kupu-kupu",
     hint: "Bunga, kupu-kupu, bunga…",
   },
+  ...more,
 ];
 export const tasks = (map: string) => questions.filter((q) => q.map === map);
 export const label = (s: string) => names[s] || s;

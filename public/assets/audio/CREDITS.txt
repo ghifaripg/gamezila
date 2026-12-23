@@ -1,0 +1,19 @@
+Rekaman hewan yang dipakai di game
+
+kucing.mp3 — Meow.ogg, Dan Crosby, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Meow.ogg
+
+sapi.mp3 — Mudchute cow 1.ogg, Secretlondon, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg
+
+Kedua rekaman di atas dikonversi menjadi MP3 mono 24 kHz, dipotong, diperhalus pada awal dan akhir, dan disesuaikan volumenya. Versi hasil pengolahan masing-masing tetap tersedia dengan lisensi CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+ayam.mp3 — Medium rooster crowing.ogg, alys, pdsounds.org, domain publik. Cuplikan yang dipotong dan dikonversi ke MP3 mono.
+https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg
+
+hijaiyah/*.mp3 — Arabic Alphabet Audio, © 2025 razunatmohammed88-cyber
+https://github.com/razunatmohammed88-cyber/arabic-alphabet-audio
+MIT, lihat hijaiyah/LICENSE. Rekaman Alif, Ba, Ta, Tsa, Jim, Ha, Kha, Dal, Dzal, Ra, Zai dan Sin.
+
+lili/*.mp3 — Cuplikan narasi sintetis Indonesia yang dibuat dengan Sound untuk game ini.

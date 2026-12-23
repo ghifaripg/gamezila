@@ -20,7 +20,14 @@ import { registerSW } from "virtual:pwa-register";
 import { config as c, story } from "./data/gameConfig";
 import { maps } from "./data/maps";
 import { tasks } from "./data/questions";
-import { available, cleared, progress, useGame, save } from "./stores/game";
+import {
+  available,
+  earned,
+  cleared,
+  progress,
+  useGame,
+  save,
+} from "./stores/game";
 import { Fairy, Avatar, Art, Party, Gem } from "./components/Art";
 import { Activity, Lesson, Speak } from "./games/Activity";
 import { effect } from "./services/audio";
@@ -298,7 +305,7 @@ export default function App() {
           <div className="flex flex-wrap justify-center gap-2">
             {maps.map((v) => (
               <div
-                className={"item " + (cleared(done, v.id) ? "" : "locked")}
+                className={"item " + (earned(done, v.id) ? "" : "locked")}
                 key={v.id}
               >
                 <Gem color={v.color} />
@@ -394,6 +401,10 @@ export default function App() {
           <>
             <Landscape world={m} />
             <h2>{m.name}</h2>
+            <small>
+              {qs.filter((t) => done.includes(t.id)).length} dari {qs.length}{" "}
+              soal selesai
+            </small>
             <Fairy />
             <h3>{m.mission}</h3>
             <Speak text={m.mission} />
@@ -405,7 +416,11 @@ export default function App() {
                     qs.findIndex((v) => !done.includes(v.id)),
                   ),
                 ),
-              cleared(done, id) ? "Main Lagi" : "Mulai",
+              cleared(done, id)
+                ? "Main Lagi"
+                : qs.some((t) => done.includes(t.id))
+                  ? "Lanjut Bermain"
+                  : "Mulai",
             )}
           </>
         );
@@ -417,7 +432,7 @@ export default function App() {
           <div className="route">
             {maps.map((v, j) => {
               const open = available(done, j),
-                complete = cleared(done, v.id);
+                complete = earned(done, v.id);
               return (
                 <button
                   key={v.id}
@@ -428,7 +443,15 @@ export default function App() {
                   <div style={{ background: v.sky }}>
                     <Art id={v.icon} />
                   </div>
-                  <span>{v.name}</span>
+                  <span>
+                    {v.name}
+                    {open && (
+                      <small aria-hidden="true" className="block">
+                        {tasks(v.id).filter((t) => done.includes(t.id)).length}{" "}
+                        / {tasks(v.id).length}
+                      </small>
+                    )}
+                  </span>
                   {complete ? (
                     <Gem color={v.color} />
                   ) : open ? (

@@ -466,6 +466,13 @@ button svg[aria-label="Avatar"] {
   outline: 5px solid #ffb629;
   animation: pulse 1s infinite alternate;
 }
+.sequence:has(> div:nth-child(5)) {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.sequence:has(> div:nth-child(5)) div {
+  width: min(12vw, 8dvh);
+}
 .sequence {
   display: flex;
   justify-content: center;

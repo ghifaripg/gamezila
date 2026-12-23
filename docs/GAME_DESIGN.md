@@ -2,13 +2,15 @@
 
 Splash menunggu dua ilustrasi utama. Beranda mengarah ke pembuatan avatar dan tiga dialog pendek atau langsung ke peta untuk pemain lama. Peta membuka misi, belajar bebas, soal, apresiasi lalu kristal. Setiap misi dapat diulang. Koleksi memuat aksesori, kristal dan lencana. Setelah semua dunia selesai, perayaan mengarah ke sertifikat PNG. Pengaturan dapat dibuka dari beranda dan layar permainan.
 
+Setiap dunia berisi 12 soal. Sepuluh soal awal ada di questions.ts dan 50 soal tambahan ada di extra.ts. Maksimal 60 bintang.
+
 | Dunia | Aktivitas | Kristal |
 |---|---|---|
-| Taman Bunga Pelangi | Bunga merah, cocokkan lingkaran | Pelangi |
-| Hutan Sahabat Ajaib | Kucing, apel | Kehidupan |
-| Negeri Huruf dan Angka | Huruf A, hitung tiga kupu-kupu | Pengetahuan |
-| Istana Bulan dan Bintang | Alif, Ba | Cahaya |
-| Kastil Peri Ajaib | Puzzle Lili, pola bunga dan kupu-kupu | Keajaiban |
+| Taman Bunga Pelangi | Enam warna bunga dan enam bentuk | Pelangi |
+| Hutan Sahabat Ajaib | Suara dan ciri hewan, jenis dan warna buah | Kehidupan |
+| Negeri Huruf dan Angka | Huruf A–F dan menghitung 1–6 kupu-kupu | Pengetahuan |
+| Istana Bulan dan Bintang | Alif sampai Sin | Cahaya |
+| Kastil Peri Ajaib | Tiga puzzle dan sembilan pola | Keajaiban |
 
 Tidak ada batas waktu atau penalti. Anak boleh mengetuk gambar pada layar belajar. Alfabet A–Z dan angka 1–10 tersedia melalui pilihan materi lengkap. Pilihan terbatas hanya menyajikan materi yang diuji. Setelah dua kesalahan atau ketukan lampu, jawaban atau posisi puzzle mendapat sorotan. Ketuk potongan lalu tempatnya, atau seret menuju pusat tempat yang cocok. Puzzle dapat terdiri dari 4, 6, atau 8 bagian.
 
@@ -22,7 +24,7 @@ Tidak ada batas waktu atau penalti. Anak boleh mengetuk gambar pada layar belaja
 
 ## Progres
 
-Kunci LocalStorage `nazila-game`, versi 1. Data menyimpan ID soal selesai, tanggal, profil dan preferensi. Bintang, peta selesai, peta terbuka dan kristal dihitung kembali agar tidak bertambah saat bermain ulang. Jangan gunakan ulang ID untuk soal berbeda. ID lama di luar katalog tidak dihitung. Menambah syarat pada dunia lama dapat mengunci kembali dunia berikutnya sampai syarat baru dipenuhi. Naikkan version dan tulis migrasi di stores/game.ts bila mengganti ID atau struktur. Uji dengan salinan data lama. Posisi potongan yang belum selesai tidak disimpan.
+Kunci LocalStorage `nazila-game`, versi 2. Migrasi menandai kristal lama dengan awalan legacy agar akses lama tetap terbuka. Bintang tambahan tetap harus diperoleh. Data menyimpan ID soal selesai, tanggal, profil dan preferensi. Bintang, peta selesai, peta terbuka dan kristal dihitung kembali agar tidak bertambah saat bermain ulang. Jangan gunakan ulang ID untuk soal berbeda. ID lama di luar katalog tidak dihitung. Menambah syarat pada dunia lama dapat mengunci kembali dunia berikutnya sampai syarat baru dipenuhi. Naikkan version dan tulis migrasi di stores/game.ts bila mengganti ID atau struktur. Uji dengan salinan data lama. Posisi potongan yang belum selesai tidak disimpan.
 
 Gerbang hitung sederhana memisahkan pengaturan orang tua. Reset meminta konfirmasi tambahan dan mempertahankan nama serta preferensi. Gerbang ini hanya mencegah sentuhan tidak sengaja.
 

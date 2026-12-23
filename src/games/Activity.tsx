@@ -5,22 +5,32 @@ import { Art, Fairy } from "../components/Art";
 import { config } from "../data/gameConfig";
 import { label, sound, type Question } from "../data/questions";
 import { useGame, finish } from "../stores/game";
-import { say, stop, effect } from "../services/audio";
+import { say, stop, effect, animal } from "../services/audio";
 import { Puzzle } from "./Puzzle";
-export function Speak({ text, file }: { text: string; file?: string }) {
+export function Speak({
+  text,
+  file,
+  call,
+}: {
+  text: string;
+  file?: string;
+  call?: string;
+}) {
   const [missing, set] = useState(false);
   useEffect(() => {
-    say(text, file);
+    if (call) animal(call);
+    else say(text, file);
     return stop;
-  }, [text, file]);
+  }, [text, file, call]);
   return (
     <>
       <button
-        className="round"
-        aria-label="Dengarkan"
-        onClick={() => set(!say(text, file))}
+        className={call ? "" : "round"}
+        aria-label={call ? "Suara hewan" : "Dengarkan"}
+        onClick={() => set(!(call ? animal(call) : say(text, file)))}
       >
         <Volume2 />
+        {call && "Suara hewan"}
       </button>
       {missing && (
         <small role="status">
@@ -58,8 +68,7 @@ export function Lesson({ q, next }: { q: Question; next: () => void }) {
                 onClick={() => {
                   set(id);
                   if (sound[id]) {
-                    stop();
-                    effect(id);
+                    animal(id);
                   } else say(id);
                 }}
               >
@@ -70,6 +79,12 @@ export function Lesson({ q, next }: { q: Question; next: () => void }) {
           <h3 aria-live="polite">
             {label(value)} {sound[value] && " · " + sound[value]}
           </h3>
+          {sound[value] && (
+            <button onClick={() => say(value)}>
+              <Volume2 />
+              Nama hewan
+            </button>
+          )}
           {q.kind === "count" && (
             <div className="flex flex-wrap justify-center">
               {Array.from({ length: Number(value) }, (_, i) => (
@@ -95,7 +110,9 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
     [help, hint] = useState(false);
   const [fresh] = useState(!done.includes(q.id));
   const text = won
-    ? "Hebat, " + name + "!"
+    ? done.length % 3 === 0
+      ? "Wah, kamu pintar sekali!"
+      : "Hebat, " + name + "!"
     : help
       ? q.hint
       : tries
@@ -111,7 +128,7 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
     } else {
       retry(tries + 1);
       if (tries >= 1) hint(true);
-      say(tries ? q.hint : "Yuk, coba lagi!");
+      say(tries ? "Lili bantu, ya!" : "Yuk, coba lagi!");
     }
   }
   if (won)
@@ -150,7 +167,11 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
         <h2>{q.prompt}</h2>
       </div>
       <div className="flex flex-wrap justify-center gap-3">
-        <Speak text={q.prompt} file={q.audio} />
+        <Speak
+          text={q.prompt}
+          file={q.audio}
+          call={q.kind === "animal" ? q.answer : undefined}
+        />
         <button
           className="round"
           aria-label="Petunjuk"
@@ -164,15 +185,7 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
       </div>
       {(tries > 0 || help) && <p role="status">{text}</p>}
       {q.kind === "animal" && (
-        <button
-          onClick={() => {
-            stop();
-            effect(q.answer);
-          }}
-        >
-          <Volume2 />
-          Suara hewan
-        </button>
+        <small>Ketuk pengeras suara untuk mendengar lagi.</small>
       )}
       {q.kind === "puzzle" ? (
         <Puzzle image={q.image} help={help} answer={answer} />

@@ -1,11 +1,12 @@
 import { Howl, Howler } from "howler";
 import { useGame } from "../stores/game";
-import { names } from "../data/questions";
+import { names, sound } from "../data/questions";
+import { recordings, spokenText } from "../data/recordings";
 const clips: Record<string, Howl> = {};
 const song = new Howl({
   src: ["/assets/audio/music.wav"],
   loop: true,
-  volume: 0.23,
+  volume: 0.13,
   preload: true,
 });
 let active = false;
@@ -21,7 +22,7 @@ function sync() {
   if (active && s.music && !document.hidden) {
     if (!song.playing() && song.state() !== "loading") song.play();
   } else song.pause();
-  if (!s.voice || document.hidden) stop();
+  if (document.hidden) stop();
 }
 document.addEventListener(
   "click",
@@ -30,19 +31,31 @@ document.addEventListener(
       active = true;
       sync();
     }
-    if (Howler.ctx?.state === "suspended") void Howler.ctx.resume();
+    if (Howler.ctx && ["suspended", "interrupted"].includes(Howler.ctx.state))
+      void Howler.ctx.resume();
     if ((e.target as HTMLElement).closest("button")) effect("tap");
   },
   true,
 );
 document.addEventListener("visibilitychange", sync);
-useGame.subscribe(sync);
+useGame.subscribe((next, previous) => {
+  if ((previous.voice && !next.voice) || (previous.effects && !next.effects))
+    stop();
+  sync();
+});
 let current: Howl | undefined;
 export function stop() {
   window.speechSynthesis?.cancel();
   current?.stop();
 }
-export const recordings: Record<string, string> = {};
+export function animal(id: string) {
+  stop();
+  if (!active || !sound[id] || !useGame.getState().effects) return false;
+  const url = "/assets/audio/" + id + ".mp3";
+  current = clips[url] ??= new Howl({ src: [url] });
+  current.play();
+  return true;
+}
 export function say(text: string, file = recordings[text]) {
   stop();
   const s = useGame.getState();
@@ -62,10 +75,11 @@ export function say(text: string, file = recordings[text]) {
     .getVoices()
     .find((v) => /^id[-_]/i.test(v.lang) && v.localService);
   if (!voice) return false;
-  const line = new SpeechSynthesisUtterance(text);
+  const line = new SpeechSynthesisUtterance(spokenText(text));
   line.voice = voice;
   line.lang = "id-ID";
-  line.rate = 0.85;
+  line.rate = 0.92;
+  line.pitch = 1.12;
   line.volume = s.volume;
   speechSynthesis.speak(line);
   return true;
