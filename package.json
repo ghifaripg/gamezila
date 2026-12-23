@@ -1,0 +1,38 @@
+{
+  "name": "nazila-magical-adventure",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run tests/rules.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.10.0",
+    "howler": "^2.2.4",
+    "zustand": "^5.0.8",
+    "motion": "^12.23.0",
+    "lucide-react": "^0.560.0",
+    "@fontsource-variable/fredoka": "^5.2.5",
+    "@fontsource/noto-naskh-arabic": "^5.2.5"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/howler": "^2.2.12",
+    "vite-plugin-pwa": "^1.2.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "vitest": "^4.0.0",
+    "@playwright/test": "^1.57.0",
+    "sharp": "^0.34.0",
+    "prettier": "^3.6.0"
+  }
+}

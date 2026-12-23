@@ -1,0 +1,30 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Tests and coverage
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# Local environment and deployment settings
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Logs and temporary files
+*.log
+.tmp/
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

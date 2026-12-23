@@ -1,0 +1,206 @@
+import { useEffect, useState } from "react";
+import { Lightbulb, Volume2, ArrowRight } from "lucide-react";
+import { motion } from "motion/react";
+import { Art, Fairy } from "../components/Art";
+import { config } from "../data/gameConfig";
+import { label, sound, type Question } from "../data/questions";
+import { useGame, finish } from "../stores/game";
+import { say, stop, effect } from "../services/audio";
+import { Puzzle } from "./Puzzle";
+export function Speak({ text, file }: { text: string; file?: string }) {
+  const [missing, set] = useState(false);
+  useEffect(() => {
+    say(text, file);
+    return stop;
+  }, [text, file]);
+  return (
+    <>
+      <button
+        className="round"
+        aria-label="Dengarkan"
+        onClick={() => set(!say(text, file))}
+      >
+        <Volume2 />
+      </button>
+      {missing && (
+        <small role="status">
+          Suara belum tersedia atau dimatikan. Yuk, baca bersama!
+        </small>
+      )}
+    </>
+  );
+}
+export function Lesson({ q, next }: { q: Question; next: () => void }) {
+  const extended = useGame((s) => s.extended);
+  const [value, set] = useState(q.kind === "puzzle" ? "" : q.answer);
+  const items = q.kind === "puzzle" ? [] : (extended && q.lesson) || q.choices;
+  const title =
+    q.kind === "puzzle" ? q.hint : "Yuk, kenali " + q.topic.toLowerCase() + "!";
+  return (
+    <>
+      <h2>{title}</h2>
+      <Speak text={title} />
+      {q.kind === "puzzle" ? (
+        <img className="example" src={q.image} alt="Contoh puzzle" />
+      ) : (
+        <>
+          <div
+            className={
+              "flex flex-wrap justify-center gap-2 " +
+              (items.length > 5 ? "many" : "")
+            }
+          >
+            {items.map((id) => (
+              <button
+                key={id}
+                aria-label={label(id)}
+                className={"tile " + (value === id ? "selected" : "")}
+                onClick={() => {
+                  set(id);
+                  if (sound[id]) {
+                    stop();
+                    effect(id);
+                  } else say(id);
+                }}
+              >
+                <Art id={id} />
+              </button>
+            ))}
+          </div>
+          <h3 aria-live="polite">
+            {label(value)} {sound[value] && " · " + sound[value]}
+          </h3>
+          {q.kind === "count" && (
+            <div className="flex flex-wrap justify-center">
+              {Array.from({ length: Number(value) }, (_, i) => (
+                <div className="w-9" key={i}>
+                  <Art id="kupu-kupu" />
+                </div>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+      <button className="primary" onClick={next}>
+        {config.buttons.play}
+        <ArrowRight />
+      </button>
+    </>
+  );
+}
+export function Activity({ q, next }: { q: Question; next: () => void }) {
+  const { name, reduce, done } = useGame();
+  const [won, set] = useState(false),
+    [tries, retry] = useState(0),
+    [help, hint] = useState(false);
+  const [fresh] = useState(!done.includes(q.id));
+  const text = won
+    ? "Hebat, " + name + "!"
+    : help
+      ? q.hint
+      : tries
+        ? "Hampir benar! Yuk, coba lagi."
+        : q.prompt;
+  function answer(ok: boolean) {
+    if (won) return;
+    if (ok) {
+      finish(q.id);
+      set(true);
+      effect("yes");
+      if (fresh) setTimeout(() => effect("star"), 480);
+    } else {
+      retry(tries + 1);
+      if (tries >= 1) hint(true);
+      say(tries ? q.hint : "Yuk, coba lagi!");
+    }
+  }
+  if (won)
+    return (
+      <>
+        <Fairy />
+        <h2>{text}</h2>
+        <Speak text={text} />
+        <div className="prize">
+          <Art id="bintang" />
+        </div>
+        {fresh && (
+          <motion.div
+            className="flying"
+            animate={
+              reduce ? {} : { x: "0vw", y: "-42dvh", scale: 0.15, opacity: 0 }
+            }
+            transition={{ duration: 1 }}
+          >
+            <Art id="bintang" />
+          </motion.div>
+        )}
+        {q.kind === "puzzle" && (
+          <img src={q.image} alt="Puzzle selesai" className="example" />
+        )}
+        <button className="primary" onClick={next}>
+          {config.buttons.next}
+          <ArrowRight />
+        </button>
+      </>
+    );
+  return (
+    <>
+      <div className="flex items-center justify-center gap-3">
+        <Fairy />
+        <h2>{q.prompt}</h2>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Speak text={q.prompt} file={q.audio} />
+        <button
+          className="round"
+          aria-label="Petunjuk"
+          onClick={() => {
+            hint(true);
+            say(q.hint);
+          }}
+        >
+          <Lightbulb />
+        </button>
+      </div>
+      {(tries > 0 || help) && <p role="status">{text}</p>}
+      {q.kind === "animal" && (
+        <button
+          onClick={() => {
+            stop();
+            effect(q.answer);
+          }}
+        >
+          <Volume2 />
+          Suara hewan
+        </button>
+      )}
+      {q.kind === "puzzle" ? (
+        <Puzzle image={q.image} help={help} answer={answer} />
+      ) : (
+        <>
+          {q.show && (
+            <div className="sequence">
+              {q.show.map((id, i) => (
+                <div key={i}>
+                  <Art id={id} />
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="flex gap-3">
+            {q.choices.map((id) => (
+              <button
+                key={id}
+                aria-label={label(id)}
+                className={"tile " + (help && id === q.answer ? "hint" : "")}
+                onClick={() => answer(id === q.answer)}
+              >
+                <Art id={id} />
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  );
+}
