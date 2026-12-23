@@ -5,29 +5,40 @@ import { Art, Fairy } from "../components/Art";
 import { config } from "../data/gameConfig";
 import { label, sound, type Question } from "../data/questions";
 import { useGame, finish } from "../stores/game";
-import { say, stop, effect, animal } from "../services/audio";
+import { narration, recordings } from "../data/recordings";
+import {
+  say,
+  stop,
+  effect,
+  animal,
+  askAnimal,
+  helpClip,
+  localVoice,
+} from "../services/audio";
 import { Puzzle } from "./Puzzle";
 export function Speak({
   text,
   file,
   call,
+  backup = narration("tap"),
 }: {
   text: string;
   file?: string;
   call?: string;
+  backup?: string;
 }) {
   const [missing, set] = useState(false);
   useEffect(() => {
-    if (call) animal(call);
-    else say(text, file);
+    if (call) askAnimal(call, text);
+    else say(text, file, backup);
     return stop;
-  }, [text, file, call]);
+  }, [text, file, call, backup]);
   return (
     <>
       <button
         className={call ? "" : "round"}
         aria-label={call ? "Suara hewan" : "Dengarkan"}
-        onClick={() => set(!(call ? animal(call) : say(text, file)))}
+        onClick={() => set(!(call ? animal(call) : say(text, file, backup)))}
       >
         <Volume2 />
         {call && "Suara hewan"}
@@ -42,6 +53,7 @@ export function Speak({
 }
 export function Lesson({ q, next }: { q: Question; next: () => void }) {
   const extended = useGame((s) => s.extended);
+  const [missing, setMissing] = useState(false);
   const [value, set] = useState(q.kind === "puzzle" ? "" : q.answer);
   const items = q.kind === "puzzle" ? [] : (extended && q.lesson) || q.choices;
   const title =
@@ -68,14 +80,21 @@ export function Lesson({ q, next }: { q: Question; next: () => void }) {
                 onClick={() => {
                   set(id);
                   if (sound[id]) {
-                    animal(id);
-                  } else say(id);
+                    setMissing(!animal(id));
+                  } else {
+                    const played = say(id);
+                    setMissing(!played);
+                    if (!played) effect("star");
+                  }
                 }}
               >
                 <Art id={id} />
               </button>
             ))}
           </div>
+          {missing && (
+            <small role="status">Suara belum tersedia. Baca bersama, ya.</small>
+          )}
           <h3 aria-live="polite">
             {label(value)} {sound[value] && " · " + sound[value]}
           </h3>
@@ -108,6 +127,8 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
   const [won, set] = useState(false),
     [tries, retry] = useState(0),
     [help, hint] = useState(false);
+  const needsVisualCue =
+    !q.audio && !recordings[q.prompt] && !localVoice() && q.kind !== "puzzle";
   const [fresh] = useState(!done.includes(q.id));
   const text = won
     ? done.length % 3 === 0
@@ -136,7 +157,7 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
       <>
         <Fairy />
         <h2>{text}</h2>
-        <Speak text={text} />
+        <Speak text={text} file={recordings[text] ?? narration("nice")} />
         <div className="prize">
           <Art id="bintang" />
         </div>
@@ -170,6 +191,7 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
         <Speak
           text={q.prompt}
           file={q.audio}
+          backup={q.kind === "puzzle" ? narration("castle") : narration("tap")}
           call={q.kind === "animal" ? q.answer : undefined}
         />
         <button
@@ -177,13 +199,20 @@ export function Activity({ q, next }: { q: Question; next: () => void }) {
           aria-label="Petunjuk"
           onClick={() => {
             hint(true);
-            say(q.hint);
+            say(q.hint, undefined, helpClip);
           }}
         >
           <Lightbulb />
         </button>
       </div>
       {(tries > 0 || help) && <p role="status">{text}</p>}
+      {needsVisualCue && q.kind !== "count" && (
+        <div className="sequence" aria-label="Contoh">
+          <div>
+            <Art id={q.answer} />
+          </div>
+        </div>
+      )}
       {q.kind === "animal" && (
         <small>Ketuk pengeras suara untuk mendengar lagi.</small>
       )}

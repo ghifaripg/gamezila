@@ -68,5 +68,5 @@ Playwright menjalankan atau memakai ulang preview 127.0.0.1 port 4173. Gunakan h
 - [Aset dan audio sementara](docs/ASSET_GUIDE.md)
 - [Deployment dan pemasangan di iPhone](docs/DEPLOYMENT.md)
 
-Anak perlu pendamping untuk membaca jika suara Indonesia lokal tidak tersedia. Rekaman 12 huruf Hijaiyah dan tiga suara hewan tersedia offline. Sebagian narasi Lili menggunakan rekaman sintetis. Alfabet memakai suara lokal perangkat dengan input huruf kecil. Nama, preferensi dan progres ada di penyimpanan situs perangkat. Tidak ada pencadangan ke server.
+Anak perlu pendamping untuk membaca jika suara Indonesia lokal tidak tersedia. Rekaman 12 huruf Hijaiyah dan tiga suara hewan tersedia offline. Narasi perempuan dewasa menggunakan klip sintetis lokal. Jika suara Indonesia tidak terpasang, sebagian pertanyaan memakai panduan singkat dan contoh visual. Alfabet memakai suara lokal perangkat dengan input huruf kecil. Nama, preferensi dan progres ada di penyimpanan situs perangkat. Tidak ada pencadangan ke server.
 

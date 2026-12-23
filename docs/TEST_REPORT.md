@@ -11,10 +11,11 @@ Lingkungan Windows, Node.js 22.22.0 portabel, npm, build Vite produksi, Playwrig
 | Puzzle | 4 bagian selesai dengan ketukan pada kedua browser. Seret pointer satu potongan dari 8 bagian pada kedua browser. Seluruh 6 bagian diseret melalui simulasi sentuhan Chromium |
 | Offline | Muat ulang setelah koneksi diputus di Chromium dan WebKit. Tab Chromium ditutup, lalu tab baru dibuka offline dalam konteks yang sama |
 | Personalisasi | Nama, gaun, cerita tanpa lewati, koleksi, musik, panduan pemasangan, gerbang orang tua, pembatalan reset dan unduhan PNG di kedua browser |
+| Semua pertanyaan | Setelah cache terisi, tes mematikan jaringan dan Speech Synthesis. Pemutaran audio dimulai pada 60 dari 60 soal di kedua browser. Ada 40 soal dengan audio khusus dan 20 dengan panduan pengganti. Tes ini tidak menilai kealamian suara atau memastikan seluruh teks dibacakan. |
 | Audio offline | Ketukan hewan dan Hijaiyah, ulang bunyi, serta rekaman Lili. Chromium memeriksa pemutaran Web Audio, keberhasilan decode dan amplitudo. WebKit Windows memeriksa event playing dari HTMLMediaElement dan ketersediaan berkas setelah koneksi diputus. |
 | Kesalahan runtime | Tes perjalanan lengkap menangkap pageerror dan console.error tanpa temuan |
 
-Tes sentuhan yang mengirim event melalui Chrome DevTools Protocol sengaja dilewati pada WebKit. Hasil akhir Playwright mencakup 9 lulus dan 1 dilewati. Uji ini tidak mencakup setiap kemungkinan kombinasi data dan navigasi.
+Tes sentuhan yang mengirim event melalui Chrome DevTools Protocol sengaja dilewati pada WebKit. Hasil akhir Playwright mencakup 11 lulus dan 1 dilewati. Uji ini tidak mencakup setiap kemungkinan kombinasi data dan navigasi.
 
 ## Batas pengujian
 

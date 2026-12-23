@@ -29,6 +29,7 @@ import {
   save,
 } from "./stores/game";
 import { Fairy, Avatar, Art, Party, Gem } from "./components/Art";
+import { narration } from "./data/recordings";
 import { Activity, Lesson, Speak } from "./games/Activity";
 import { effect } from "./services/audio";
 import { Settings } from "./pages/Settings";
@@ -288,7 +289,14 @@ export default function App() {
         <>
           <Fairy big />
           <h2>{line}</h2>
-          <Speak text={line} />
+          <Speak
+            text={line}
+            file={
+              i === 0
+                ? narration(name === "Nazila" ? "salam" : "start")
+                : undefined
+            }
+          />
           {next(
             i + 1 < story.length ? () => go("/story/intro/" + (i + 1)) : map,
           )}
@@ -341,7 +349,7 @@ export default function App() {
             <Fairy />
           </div>
           <h2>{line}</h2>
-          <Speak text={line} />
+          <Speak text={line} file={narration("final")} />
           <h3>{c.badge}</h3>
           {next(() => go("/certificate"), "Lihat Sertifikat")}
           {mapButton}

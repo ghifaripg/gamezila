@@ -1,12 +1,12 @@
 import { Howl, Howler } from "howler";
 import { useGame } from "../stores/game";
 import { names, sound } from "../data/questions";
-import { recordings, spokenText } from "../data/recordings";
+import { recordings, spokenText, narration } from "../data/recordings";
 const clips: Record<string, Howl> = {};
 const song = new Howl({
   src: ["/assets/audio/music.wav"],
   loop: true,
-  volume: 0.13,
+  volume: 0.075,
   preload: true,
 });
 let active = false;
@@ -44,44 +44,103 @@ useGame.subscribe((next, previous) => {
   sync();
 });
 let current: Howl | undefined;
+let generation = 0;
 export function stop() {
+  generation++;
   window.speechSynthesis?.cancel();
   current?.stop();
+  current = undefined;
+}
+function playLocal(url: string, after?: () => void, failed?: () => void) {
+  const turn = generation;
+  const clip = (clips[url] ??= new Howl({ src: [url], preload: false }));
+  current = clip;
+  const play = () => {
+    if (turn !== generation) return;
+    const id = clip.play();
+    if (after)
+      clip.once(
+        "end",
+        () => {
+          if (turn === generation) after();
+        },
+        id,
+      );
+    if (failed)
+      clip.once(
+        "playerror",
+        () => {
+          if (turn === generation) failed();
+        },
+        id,
+      );
+  };
+  if (clip.state() === "loaded") play();
+  else {
+    clip.once("load", play);
+    clip.once("loaderror", () => {
+      if (turn === generation) {
+        delete clips[url];
+        failed?.();
+      }
+    });
+    if (clip.state() === "unloaded") clip.load();
+  }
 }
 export function animal(id: string) {
   stop();
   if (!active || !sound[id] || !useGame.getState().effects) return false;
-  const url = "/assets/audio/" + id + ".mp3";
-  current = clips[url] ??= new Howl({ src: [url] });
-  current.play();
+  playLocal("/assets/audio/" + id + ".mp3");
   return true;
 }
-export function say(text: string, file = recordings[text]) {
+export function askAnimal(id: string, text: string) {
+  if (!useGame.getState().voice || !recordings[text]) return animal(id);
+  stop();
+  if (!active) return false;
+  playLocal(
+    recordings[text],
+    () => animal(id),
+    () => animal(id),
+  );
+  return true;
+}
+export function localVoice() {
+  const voices =
+    window.speechSynthesis
+      ?.getVoices()
+      .filter((v) => /^id(?:$|[-_])/i.test(v.lang) && v.localService) ?? [];
+  return (
+    voices.find((v) => /damayanti|gadis|sari|female|perempuan/i.test(v.name)) ??
+    voices[0]
+  );
+}
+export function say(text: string, file = recordings[text], fallback?: string) {
   stop();
   const s = useGame.getState();
-  if (!active || !s.voice) return false;
+  if (!active || !s.voice || !s.volume) return false;
+  const turn = generation;
+  const backup = () => {
+    if (turn === generation && fallback && fallback !== file)
+      playLocal(fallback);
+  };
   if (file) {
-    current = clips[file] ??= new Howl({ src: [file] });
-    current.play();
+    playLocal(file, undefined, backup);
     return true;
   }
-  if (
-    names[text] ||
-    /Hijaiyah|huruf (Alif|Ba)\?/i.test(text) ||
-    !window.speechSynthesis
-  )
-    return false;
-  const voice = speechSynthesis
-    .getVoices()
-    .find((v) => /^id[-_]/i.test(v.lang) && v.localService);
-  if (!voice) return false;
+  const voice = localVoice();
+  if (!voice || names[text] || /Hijaiyah|Mana huruf/i.test(text)) {
+    backup();
+    return !!fallback;
+  }
   const line = new SpeechSynthesisUtterance(spokenText(text));
   line.voice = voice;
   line.lang = "id-ID";
-  line.rate = 0.92;
-  line.pitch = 1.12;
+  line.rate = 0.94;
+  line.pitch = 1;
   line.volume = s.volume;
-  speechSynthesis.speak(line);
+  line.onerror = backup;
+  window.speechSynthesis.speak(line);
   return true;
 }
+export const helpClip = narration("help");
 window.speechSynthesis?.getVoices();
