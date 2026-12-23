@@ -6,7 +6,7 @@ const song = new Howl({
   src: ["/assets/audio/music.wav"],
   loop: true,
   volume: 0.23,
-  preload: false,
+  preload: true,
 });
 let active = false;
 export function effect(key: string) {
